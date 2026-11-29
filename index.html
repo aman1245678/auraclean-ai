@@ -1,561 +1,295 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval'; img-src 'self' https: data:; font-src 'self' https: data:;">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="description" content="AuraClean AI — GenAI Urban Smog Defense, Low-Emission Daily Routines, Indoor Air Hacks and Community Action Hub for Severe Winter Smog.">
-    <title>AuraClean AI — Urban Air Quality & Winter Smog Assistant</title>
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Vector Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f0fdfa',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                            900: '#134e4a',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .glass-card {
-            background: rgba(30, 41, 59, 0.75);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .pulse-severe {
-            animation: pulseGlow 2s infinite;
-        }
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 15px rgba(239, 68, 68, 0.35); }
-            50% { box-shadow: 0 0 25px rgba(239, 68, 68, 0.65); }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="AuraClean AI — GenAI Urban Smog Defense, Low-Emission Daily Routines, Indoor Air Hacks, Sustainable Alternatives & Community Action Hub.">
+  <meta name="theme-color" content="#020617">
+  <title>AuraClean AI — Urban Air Quality &amp; Winter Smog Assistant</title>
+  <link rel="stylesheet" href="./src/css/styles.css">
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-teal-500 selection:text-white">
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- Header / Navbar -->
-    <header class="border-b border-slate-800 bg-slate-900/70 sticky top-0 z-50 backdrop-blur-md" role="banner">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-500 to-cyan-400 flex items-center justify-center text-slate-950 shadow-lg shadow-teal-500/20" aria-hidden="true">
-                    <i data-lucide="wind" class="w-6 h-6 stroke-[2.5]"></i>
-                </div>
-                <div>
-                    <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-teal-300 via-cyan-200 to-white bg-clip-text text-transparent">AuraClean AI</h1>
-                    <p class="text-xs text-slate-400">Urban Smog Defense & Community Action Co-Pilot</p>
-                </div>
-            </div>
-            <div class="flex items-center space-x-3">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20" role="status">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping" aria-hidden="true"></span>
-                    GenAI Telemetry Active
-                </span>
-                <span class="text-xs text-slate-400 border border-slate-800 px-3 py-1 rounded-lg bg-slate-900 hidden sm:inline-block">PromptWars Challenge 6</span>
-            </div>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
+            <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
+            <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
+          </svg>
         </div>
-    </header>
+        <div>
+          <h1 class="brand-title">AuraClean AI</h1>
+          <p class="brand-subtitle">Urban Winter Smog Defense &amp; Sustainable Living Co-Pilot</p>
+        </div>
+      </div>
 
-    <!-- Emergency GRAP IV Smog Advisory Banner -->
-    <div id="grapBanner" class="bg-gradient-to-r from-red-950/80 via-red-900/60 to-slate-950 border-b border-red-500/30 px-4 py-2 text-xs text-red-200 flex items-center justify-between" role="alert">
-        <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <i data-lucide="alert-octagon" class="w-4 h-4 text-red-400 shrink-0"></i>
-                <span><strong>GRAP Stage IV Emergency:</strong> Severe Thermal Inversion & Stubble Smog Trajectory active. Non-essential diesel commercial vehicles restricted. Outdoor sports suspended.</span>
-            </div>
-            <span class="bg-red-500/20 px-2 py-0.5 rounded text-[10px] font-bold text-red-300 border border-red-500/30 uppercase hidden md:inline">High Inversion Risk</span>
-        </div>
+      <div class="header-badges">
+        <span class="pill pill-live" role="status">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          GenAI Telemetry Active
+        </span>
+        <span class="pill">PromptWars Challenge 06</span>
+      </div>
     </div>
+  </header>
 
-    <!-- Main Container -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8" role="main">
+  <div id="grapBanner" class="grap-banner" role="alert" aria-live="polite">
+    <div class="container grap-banner-inner">
+      <span id="grapMessage">GRAP Stage III: Severe smog alert active. Keep windows sealed until afternoon solar dispersion.</span>
+      <span id="grapStageBadge" class="pill">GRAP Stage III</span>
+    </div>
+  </div>
 
-        <!-- Top Banner: City & Live AQI Telemetry -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            
-            <!-- Controls & Profile Selector -->
-            <div class="glass-card rounded-2xl p-6 lg:col-span-1 space-y-5" role="region" aria-label="Location and Family Profile Controls">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-lg font-semibold flex items-center gap-2 text-white">
-                        <i data-lucide="sliders" class="w-5 h-5 text-teal-400" aria-hidden="true"></i> Family & Community Setup
-                    </h2>
-                    <span class="text-xs text-slate-400">Live Context</span>
-                </div>
+  <main id="main-content" class="container main-content" role="main">
 
-                <!-- Select City -->
-                <div>
-                    <label for="citySelect" class="block text-xs font-medium text-slate-400 mb-1">Select Urban Location</label>
-                    <select id="citySelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-teal-400 transition" onchange="updateCityData()" aria-label="Select City Location">
-                        <option value="delhi">Delhi-NCR (Anand Vihar / Connaught Place)</option>
-                        <option value="patna">Patna (Danapur / Eco Park)</option>
-                        <option value="mumbai">Mumbai (Kurla / Bandra)</option>
-                        <option value="kolkata">Kolkata (Jadavpur / Victoria)</option>
-                        <option value="bengaluru">Bengaluru (Silk Board / Whitefield)</option>
-                    </select>
-                </div>
+    <!-- Section 1: Location, Lifestyle & Live Thermal Inversion Telemetry -->
+    <section class="grid-top" aria-label="Household Setup and Live Air Quality Telemetry">
 
-                <!-- Family Demographics Checkboxes -->
-                <div>
-                    <label class="block text-xs font-medium text-slate-400 mb-2">Household Vulnerabilities</label>
-                    <div class="grid grid-cols-2 gap-2 text-xs">
-                        <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800 cursor-pointer hover:border-slate-700">
-                            <input type="checkbox" id="hasKids" checked class="rounded text-teal-500 focus:ring-0 bg-slate-800 border-slate-700" aria-label="Has Toddlers or Kids">
-                            <span>Toddlers / Kids</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800 cursor-pointer hover:border-slate-700">
-                            <input type="checkbox" id="hasElderly" checked class="rounded text-teal-500 focus:ring-0 bg-slate-800 border-slate-700" aria-label="Has Elderly Members">
-                            <span>Elderly (60+)</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800 cursor-pointer hover:border-slate-700">
-                            <input type="checkbox" id="hasAsthma" checked class="rounded text-teal-500 focus:ring-0 bg-slate-800 border-slate-700" aria-label="Has Asthma or Respiratory Condition">
-                            <span>Asthma / Allergy</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800 cursor-pointer hover:border-slate-700">
-                            <input type="checkbox" id="isCommuter" class="rounded text-teal-500 focus:ring-0 bg-slate-800 border-slate-700" aria-label="Is Daily Two-Wheeler Commuter">
-                            <span>Daily Bike Commuter</span>
-                        </label>
-                    </div>
-                </div>
+      <form id="profileForm" class="card" aria-label="Family Location and Lifestyle Configuration">
+        <h2 class="section-heading">Family, Location &amp; Lifestyle Setup</h2>
+        <p class="section-sub">Tailor smog routines, indoor hacks, and sustainable shifts to your exact household.</p>
 
-                <!-- Action Button -->
-                <button onclick="generateCustomAdvice()" class="w-full py-3 px-4 rounded-xl font-medium bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-semibold shadow-lg shadow-teal-500/20 flex items-center justify-center gap-2 transition transform active:scale-95" aria-label="Generate Custom AI Advice">
-                    <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i> Generate Personalized AI Plan
-                </button>
-            </div>
-
-            <!-- Live AQI Telemetry Card -->
-            <div id="aqiCard" class="glass-card rounded-2xl p-6 lg:col-span-2 flex flex-col justify-between relative overflow-hidden pulse-severe border-red-500/30" role="region" aria-label="Air Quality Index Real-Time Telemetry">
-                <div class="flex items-start justify-between">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span id="aqiBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/30">Severe Winter Inversion</span>
-                            <span class="text-xs text-slate-400" id="aqiTimestamp">Updated 2 mins ago</span>
-                        </div>
-                        <h3 id="locationName" class="text-2xl font-bold text-white mt-1">Delhi-NCR (East & Central)</h3>
-                        <p id="weatherCond" class="text-sm text-slate-400">Dense Winter Smog + Stagnant Thermal Inversion Layer</p>
-                    </div>
-                    <div class="text-right">
-                        <div class="text-5xl font-black tracking-tight text-red-400" id="aqiValue">432</div>
-                        <div class="text-xs uppercase font-semibold text-slate-400 tracking-wider">Air Quality Index</div>
-                    </div>
-                </div>
-
-                <!-- Pollutant Breakdown Gauges -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-800/80">
-                    <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
-                        <span class="text-xs text-slate-400 font-medium">PM 2.5 Concentration</span>
-                        <div class="text-xl font-bold text-red-400 mt-0.5" id="pm25Val">298 µg/m³</div>
-                        <span class="text-[10px] text-red-400/80">19.8x WHO Limit</span>
-                    </div>
-                    <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
-                        <span class="text-xs text-slate-400 font-medium">PM 10 Inhalables</span>
-                        <div class="text-xl font-bold text-orange-400 mt-0.5" id="pm10Val">410 µg/m³</div>
-                        <span class="text-[10px] text-orange-400/80">8.2x WHO Limit</span>
-                    </div>
-                    <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
-                        <span class="text-xs text-slate-400 font-medium">Safe Outdoor Window</span>
-                        <div class="text-xl font-bold text-teal-400 mt-0.5" id="safeWindowVal">1:30 PM - 3:30 PM</div>
-                        <span class="text-[10px] text-teal-400/80">Peak Solar Dispersion</span>
-                    </div>
-                    <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
-                        <span class="text-xs text-slate-400 font-medium">Toxic Smoke Eqv.</span>
-                        <div class="text-xl font-bold text-amber-400 mt-0.5" id="cigEqVal">~13.5 Cigarettes</div>
-                        <span class="text-[10px] text-amber-400/80">Berkeley Earth Formula</span>
-                    </div>
-                </div>
-            </div>
-
+        <div class="form-group">
+          <label for="citySelect" class="form-label">Urban Location</label>
+          <select id="citySelect" class="form-select">
+            <option value="delhi">Delhi-NCR (Anand Vihar / Central)</option>
+            <option value="patna">Patna (Danapur / River Basin)</option>
+            <option value="lucknow">Lucknow (Gomti Nagar / Talkatora)</option>
+            <option value="kolkata">Kolkata (Jadavpur / Hooghly Basin)</option>
+            <option value="mumbai">Mumbai (Kurla / Coastal Belt)</option>
+            <option value="bengaluru">Bengaluru (Silk Board / Whitefield)</option>
+          </select>
         </div>
 
-        <!-- Section 2: AI Recommendations (Routines, Indoor Hacks & Sustainable Alternatives) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-            <!-- Card 1: Low-Emission Daily Routines -->
-            <div class="glass-card rounded-2xl p-6 space-y-4 border-teal-500/20" role="region" aria-label="Smart Low-Emission Routine Timing">
-                <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center border border-teal-500/20" aria-hidden="true">
-                    <i data-lucide="clock" class="w-5 h-5"></i>
-                </div>
-                <h3 class="text-lg font-bold text-white">Smart Routine Timing</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">
-                    AI-synchronized schedule to avoid thermal inversion spikes during early morning and late night.
-                </p>
-                <div class="space-y-3 pt-2 text-xs" id="routineContent">
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
-                        <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" aria-hidden="true"></i>
-                        <div>
-                            <span class="font-semibold text-slate-200">Cancel 5:00 AM - 8:30 AM Morning Walks:</span>
-                            <p class="text-slate-400 mt-0.5">Cold air traps heavy PM2.5 near ground. Shift exercise indoors or post-1:30 PM during solar warming.</p>
-                        </div>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
-                        <i data-lucide="bus" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5" aria-hidden="true"></i>
-                        <div>
-                            <span class="font-semibold text-slate-200">Low-Emission Metro Shift:</span>
-                            <p class="text-slate-400 mt-0.5">Shifting from private two-wheeler to AC Metro reduces your personal intake by 74% and avoids 2.4kg daily CO2.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 2: Indoor Air Quality Hacks -->
-            <div class="glass-card rounded-2xl p-6 space-y-4 border-cyan-500/20" role="region" aria-label="Indoor Air Quality Defense Hacks">
-                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center border border-cyan-500/20" aria-hidden="true">
-                    <i data-lucide="home" class="w-5 h-5"></i>
-                </div>
-                <h3 class="text-lg font-bold text-white">Indoor Air Defense Hacks</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">
-                    Low-cost DIY household engineering to seal clean air and scrub fine particulates at 1/10th commercial cost.
-                </p>
-                <div class="space-y-3 pt-2 text-xs" id="indoorContent">
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" aria-hidden="true"></i>
-                        <div>
-                            <span class="font-semibold text-slate-200">DIY Corsi-Rosenthal Box / Fan Filter:</span>
-                            <p class="text-slate-400 mt-0.5">Tape an H13 HEPA / MERV-13 sheet over your standard box fan for 92% filtration at 1/10th commercial purifier cost.</p>
-                        </div>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
-                        <i data-lucide="door-closed" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5" aria-hidden="true"></i>
-                        <div>
-                            <span class="font-semibold text-slate-200">Micro-Airing Protocol (2:00 PM Only):</span>
-                            <p class="text-slate-400 mt-0.5">Ventilate strictly between 2:00-3:30 PM for 20 mins. Keep balcony doors sealed with damp cloth draft stoppers.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 3: Sustainable Alternatives & Impact -->
-            <div class="glass-card rounded-2xl p-6 space-y-4 border-indigo-500/20" role="region" aria-label="Sustainable Alternatives and Direct Impact">
-                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center border border-indigo-500/20" aria-hidden="true">
-                    <i data-lucide="leaf" class="w-5 h-5"></i>
-                </div>
-                <h3 class="text-lg font-bold text-white">Impact & Sustainable Shifts</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">
-                    Personalized metrics demonstrating the measurable health protection and environmental impact.
-                </p>
-                <div class="space-y-3 pt-2 text-xs" id="impactContent">
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
-                        <i data-lucide="heart-pulse" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5" aria-hidden="true"></i>
-                        <div>
-                            <span class="font-semibold text-slate-200">Daily PM2.5 Inhalation Reduced:</span>
-                            <p class="text-slate-400 mt-0.5"><strong class="text-emerald-400">76% less lung deposition</strong> by adopting N95 respirator + afternoon outdoor shift.</p>
-                        </div>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
-                        <i data-lucide="zap" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" aria-hidden="true"></i>
-                        <div>
-                            <span class="font-semibold text-slate-200">Clean Heat vs Biomass:</span>
-                            <p class="text-slate-400 mt-0.5">Substitute wood/biomass heating with oil-filled radiant heaters, eliminating 95% of toxic indoor carbon monoxide.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+        <div class="form-group">
+          <label for="customAqiInput" class="form-label">Optional Local Sensor AQI Override (0-999)</label>
+          <input id="customAqiInput" type="number" min="0" max="999" placeholder="Leave blank for city telemetry" class="form-input">
         </div>
 
-        <!-- NEW SECTION: Community Action Hub & Neighborhood Smog Defense -->
-        <div class="glass-card rounded-2xl p-6 space-y-5 border-emerald-500/20" role="region" aria-label="Community Action and Collective Clean Air Hub">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center border border-emerald-500/20" aria-hidden="true">
-                        <i data-lucide="users" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-bold text-white">Community Clean-Air Action Hub</h3>
-                        <p class="text-xs text-slate-400">Empowering resident welfare associations (RWAs), schools, and apartment communities to reduce collective exposure</p>
-                    </div>
-                </div>
-                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-300 border border-teal-500/20 hidden sm:inline-block">Collective Impact</span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                <!-- Action 1 -->
-                <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800 space-y-2">
-                    <div class="flex items-center gap-2 text-teal-400 font-semibold">
-                        <i data-lucide="car" class="w-4 h-4"></i> School & Society Carpool Pool
-                    </div>
-                    <p class="text-slate-400">Organize neighborhood EV/CNG carpools for school runs. Reduces localized morning gate emissions by up to <strong>42%</strong>.</p>
-                    <button onclick="triggerCommunityAlert('carpool')" class="w-full mt-2 py-1.5 px-3 rounded-lg bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/30 font-medium transition">Create Society Carpool Alert</button>
-                </div>
-
-                <!-- Action 2 -->
-                <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800 space-y-2">
-                    <div class="flex items-center gap-2 text-cyan-400 font-semibold">
-                        <i data-lucide="radio" class="w-4 h-4"></i> RWA Winter Smog Broadcast
-                    </div>
-                    <p class="text-slate-400">Automated WhatsApp/SMS broadcast generator warning society guards and sweepers against wet-sweeping (use damp mops to stop dust).</p>
-                    <button onclick="triggerCommunityAlert('broadcast')" class="w-full mt-2 py-1.5 px-3 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 font-medium transition">Generate Society Advisory</button>
-                </div>
-
-                <!-- Action 3 -->
-                <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800 space-y-2">
-                    <div class="flex items-center gap-2 text-indigo-400 font-semibold">
-                        <i data-lucide="building-2" class="w-4 h-4"></i> Clean-Air Public Shelters
-                    </div>
-                    <p class="text-slate-400">Locates nearest HEPA-filtered public community halls, libraries, and underground metro stations for respiratory emergencies.</p>
-                    <button onclick="triggerCommunityAlert('shelter')" class="w-full mt-2 py-1.5 px-3 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 font-medium transition">Locate Clean Shelters</button>
-                </div>
-            </div>
+        <div class="form-group">
+          <span class="form-label">Household Vulnerabilities</span>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" id="hasKids" checked> Toddlers / Kids</label>
+            <label class="check-item"><input type="checkbox" id="hasElderly" checked> Elderly (60+)</label>
+            <label class="check-item"><input type="checkbox" id="hasAsthma" checked> Asthma / COPD</label>
+          </div>
         </div>
 
-        <!-- Section 3: Interactive GenAI Co-Pilot Chat -->
-        <div class="glass-card rounded-2xl p-6 space-y-4" role="region" aria-label="Interactive GenAI Smog Co-Pilot Chat">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center border border-teal-500/30" aria-hidden="true">
-                        <i data-lucide="bot" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-white text-base">Ask AuraClean GenAI Co-Pilot</h3>
-                        <p class="text-xs text-slate-400">Context-aware advice on masking, child lung protection, biomass alternatives & emergency protocols</p>
-                    </div>
-                </div>
-                <div class="flex gap-2">
-                    <button onclick="askQuickPrompt('Best indoor plants for winter PM2.5?')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 hidden sm:inline-block">🌱 Best Air Plants?</button>
-                    <button onclick="askQuickPrompt('Cloth mask vs N95 in AQI 400?')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 hidden sm:inline-block">😷 N95 vs Cloth?</button>
-                    <button onclick="askQuickPrompt('How to build a Corsi-Rosenthal filter under Rs 1500?')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 hidden md:inline-block">🛠️ DIY Air Filter?</button>
-                </div>
-            </div>
-
-            <!-- Chat Window -->
-            <div id="chatHistory" class="space-y-4 h-64 overflow-y-auto pr-2 text-sm" role="log" aria-live="polite">
-                <!-- AI Welcome Message -->
-                <div class="flex items-start gap-3">
-                    <div class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center shrink-0 border border-teal-500/30" aria-hidden="true">
-                        <i data-lucide="sparkles" class="w-4 h-4"></i>
-                    </div>
-                    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl rounded-tl-none p-3.5 text-xs text-slate-300 max-w-2xl leading-relaxed">
-                        Hello! I am your <strong>AuraClean Urban Smog Assistant</strong>. With severe winter inversions across North & Central India, I can optimize your family's daily commute, formulate DIY air purification hacks, or calculate safe outdoor play hours for children. How can I protect your household today?
-                    </div>
-                </div>
-            </div>
-
-            <!-- Input Bar -->
-            <div class="flex gap-2 pt-2">
-                <input type="text" id="userQuery" placeholder="Type your smog or lifestyle question (e.g., How do I protect my asthmatic parent tonight?)..." 
-                    class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-teal-400 transition"
-                    onkeypress="if(event.key === 'Enter') handleChatSubmit()" aria-label="Ask your smog or air quality question">
-                <button onclick="handleChatSubmit()" class="px-5 py-2.5 rounded-xl font-medium bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold flex items-center gap-2 transition active:scale-95" aria-label="Send Query">
-                    <span>Send</span>
-                    <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>
-                </button>
-            </div>
+        <div class="form-group">
+          <label for="commuteSelect" class="form-label">Primary Daily Commute</label>
+          <select id="commuteSelect" class="form-select">
+            <option value="two_wheeler">Two-Wheeler / Scooter (High Exposure)</option>
+            <option value="car">Private Petrol / Diesel Car</option>
+            <option value="public_transit">AC Metro / Electric Bus / WFH</option>
+          </select>
         </div>
 
-    </main>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="fuelSelect" class="form-label">Heating / Cooking</label>
+            <select id="fuelSelect" class="form-select">
+              <option value="lpg">LPG / Induction</option>
+              <option value="biomass">Wood / Biomass</option>
+              <option value="electric">Electric Radiant</option>
+            </select>
+          </div>
 
-    <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500 mt-12" role="contentinfo">
-        AuraClean AI &copy; 2026 | Built for Hack2Skill Virtual: PromptWars [Challenge 6: Urban Air Quality Assistant]
-    </footer>
+          <div class="form-group">
+            <label for="budgetSelect" class="form-label">Purifier Budget</label>
+            <select id="budgetSelect" class="form-select">
+              <option value="diy">DIY (~Rs 1,500)</option>
+              <option value="zero_cost">Zero-Cost Hacks</option>
+              <option value="commercial">Commercial HEPA</option>
+            </select>
+          </div>
+        </div>
 
-    <!-- Script Logic -->
-    <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
+        <button type="submit" class="btn btn-primary">Generate Personalized AI Plan</button>
+      </form>
 
-        // City Data Matrix with Severe Winter Smog & Wind Vector Modeling
-        const cityData = {
-            delhi: {
-                name: "Delhi-NCR (East & Central)",
-                condition: "Severe Winter Inversion + Stubble Smog Trajectory",
-                aqi: 432,
-                badge: "Severe Emergency",
-                badgeClass: "bg-red-500/20 text-red-400 border-red-500/30",
-                pm25: "298 µg/m³",
-                pm10: "410 µg/m³",
-                safeWindow: "1:30 PM - 3:30 PM",
-                cig: "~13.5 Cigarettes",
-                grap: "GRAP Stage IV (Odd-Even & Truck Restriction)"
-            },
-            patna: {
-                name: "Patna (Danapur / River Basin)",
-                condition: "Very Poor River Valley Trapped Inversion",
-                aqi: 348,
-                badge: "Very Poor",
-                badgeClass: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-                pm25: "210 µg/m³",
-                pm10: "320 µg/m³",
-                safeWindow: "12:00 PM - 3:00 PM",
-                cig: "~9.5 Cigarettes",
-                grap: "GRAP Stage III (Construction Dust Ban)"
-            },
-            mumbai: {
-                name: "Mumbai (Kurla / Coastal Belt)",
-                condition: "Moderate Maritime Humidity Haze",
-                aqi: 168,
-                badge: "Moderate - Unhealthy for Sensitive",
-                badgeClass: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-                pm25: "78 µg/m³",
-                pm10: "145 µg/m³",
-                safeWindow: "7:00 AM - 10:00 AM",
-                cig: "~3.5 Cigarettes",
-                grap: "Standard Dust Mitigation"
-            },
-            kolkata: {
-                name: "Kolkata (Jadavpur / Hooghly Basin)",
-                condition: "Poor Urban Particle Stagnation",
-                aqi: 275,
-                badge: "Poor Smog",
-                badgeClass: "bg-orange-500/20 text-orange-400 border-orange-500/30",
-                pm25: "155 µg/m³",
-                pm10: "240 µg/m³",
-                safeWindow: "1:00 PM - 4:00 PM",
-                cig: "~7.0 Cigarettes",
-                grap: "GRAP Stage II (Mechanized Sweeping)"
-            },
-            bengaluru: {
-                name: "Bengaluru (Silk Board / Whitefield)",
-                condition: "Moderate Vehicular Traffic Congestion",
-                aqi: 112,
-                badge: "Moderate",
-                badgeClass: "bg-yellow-500/20 text-yellow-400 border-yellow-500/30",
-                pm25: "42 µg/m³",
-                pm10: "95 µg/m³",
-                safeWindow: "All Day Outdoor Allowed",
-                cig: "~1.9 Cigarettes",
-                grap: "Normal Monitoring"
-            }
-        };
+      <article id="aqiCard" class="card card-severe" aria-label="Live Air Quality Telemetry and Thermal Inversion Curve">
+        <div class="telemetry-header">
+          <div>
+            <span id="aqiBadge" class="pill">Severe Winter Inversion</span>
+            <h2 id="locationName" class="section-heading">Delhi-NCR (Anand Vihar / Central)</h2>
+            <p id="weatherCond" class="section-sub">Severe Winter Inversion + NW Stubble Smoke Plume</p>
+          </div>
+          <div>
+            <div id="aqiValue" class="aqi-number severity-severe">438</div>
+            <span class="metric-label">Air Quality Index</span>
+          </div>
+        </div>
 
-        function updateCityData() {
-            const cityKey = document.getElementById("citySelect").value;
-            const data = cityData[cityKey];
+        <div class="grid-metrics">
+          <div class="metric-box">
+            <span class="metric-label">PM 2.5</span>
+            <div id="pm25Val" class="metric-value">298 ug/m3</div>
+            <span id="pm25Ratio" class="metric-note">19.9x WHO Limit</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">PM 10</span>
+            <div id="pm10Val" class="metric-value">418 ug/m3</div>
+            <span id="pm10Ratio" class="metric-note">9.3x WHO Limit</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Safe Outdoor Window</span>
+            <div id="safeWindowVal" class="metric-value">1:30 PM - 3:30 PM</div>
+            <span class="metric-note">Peak Solar Dispersion</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Toxic Smoke Eqv.</span>
+            <div id="cigEqVal" class="metric-value">~13.5 Cigarettes</div>
+            <span class="metric-note">Berkeley Earth Standard</span>
+          </div>
+        </div>
 
-            document.getElementById("locationName").innerText = data.name;
-            document.getElementById("weatherCond").innerText = data.condition;
-            document.getElementById("aqiValue").innerText = data.aqi;
-            document.getElementById("pm25Val").innerText = data.pm25;
-            document.getElementById("pm10Val").innerText = data.pm10;
-            document.getElementById("safeWindowVal").innerText = data.safeWindow;
-            document.getElementById("cigEqVal").innerText = data.cig;
+        <div class="chart-wrap">
+          <h3 class="form-label">24-Hour Thermal Inversion Curve (Teal = Safe Solar Dispersion Window)</h3>
+          <svg id="inversionChart" class="chart-svg" viewBox="0 0 600 135" role="img" aria-label="24-hour thermal inversion AQI chart"></svg>
+        </div>
+      </article>
+    </section>
 
-            const badge = document.getElementById("aqiBadge");
-            badge.innerText = data.badge;
-            badge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider border ${data.badgeClass}`;
-        }
+    <!-- Section 2: Tailored Routines, Indoor Air Hacks & Sustainable Shifts -->
+    <section class="grid-3" aria-label="Tailored Smog Defense Recommendations">
+      <article class="card">
+        <h2 class="section-heading">Low-Emission Daily Routines</h2>
+        <p class="section-sub">Synchronized to avoid dawn and late-night thermal inversion spikes.</p>
+        <div id="routineContent" class="item-list"></div>
+      </article>
 
-        function generateCustomAdvice() {
-            const hasKids = document.getElementById("hasKids").checked;
-            const hasAsthma = document.getElementById("hasAsthma").checked;
-            const hasElderly = document.getElementById("hasElderly").checked;
+      <article class="card">
+        <h2 class="section-heading">Indoor Air Quality Hacks</h2>
+        <p class="section-sub">Budget-matched filtration, draft sealing, and micro-ventilation protocols.</p>
+        <div id="indoorContent" class="item-list"></div>
+      </article>
 
-            let routineHTML = `
-                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
-                    <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i>
-                    <div>
-                        <span class="font-semibold text-slate-200">${hasKids ? "School & Toddler Morning Rule:" : "Individual Commute Safety:"}</span>
-                        <p class="text-slate-400 mt-0.5">${hasKids ? "Mandate indoor assembly. Children breathe 50% more air per kg of body weight than adults; postpone outdoor physical activity past 11:30 AM." : "Use air-filtered public metro rather than open two-wheelers."}</p>
-                    </div>
-                </div>
-                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
-                    <i data-lucide="wind" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                    <div>
-                        <span class="font-semibold text-slate-200">${hasAsthma ? "Asthma Emergency Protocol:" : "General Respiratory Shield:"}</span>
-                        <p class="text-slate-400 mt-0.5">${hasAsthma ? "Keep bronchodilator inhaler at body temperature. Cold air smog triggers immediate bronchospasms. Run bedroom HEPA 45 mins prior to bedtime." : "Use double-valve N95 respirators with tight nose-clip seal."}</p>
-                    </div>
-                </div>
-            `;
-            document.getElementById("routineContent").innerHTML = routineHTML;
-            lucide.createIcons();
+      <article class="card">
+        <h2 class="section-heading">Sustainable Lifestyle Shifts</h2>
+        <p class="section-sub">Clean heating, cooking exhaust, and bio-filtration alternatives.</p>
+        <div id="impactContent" class="item-list"></div>
+      </article>
+    </section>
 
-            alert("✨ GenAI has successfully generated your customized urban smog defense routine!");
-        }
+    <!-- Section 3: Direct Impact Explainability Simulator -->
+    <section class="card" aria-label="Choice-by-Choice Direct Impact Simulator">
+      <h2 class="section-heading">Direct Choice Impact Simulator (Why Your Choices Matter)</h2>
+      <p class="section-sub">Toggle sustainable habits below to quantify your exact PM2.5 inhalation reduction, cigarettes avoided, and CO2 saved.</p>
 
-        function triggerCommunityAlert(type) {
-            if (type === 'carpool') {
-                alert("🚗 Community Carpool Plan Activated!\nGenerated 4-family school carpool cluster. Estimated weekly emission reduction: 14.8 kg CO2 and 62% reduction in child morning smog exposure.");
-            } else if (type === 'broadcast') {
-                alert("📢 RWA Smog Advisory Generated!\nNotice sent to Society Management: (1) Mandate wet-mop sweeping instead of dry brooms, (2) Provide N95 masks to outdoor security guards, (3) Distribute electric room heaters to stop overnight waste wood burning.");
-            } else if (type === 'shelter') {
-                alert("🏢 Clean Air Public Shelters Located!\nFound 3 nearest HEPA-filtered public facilities within 2 km: (1) Central Public Library Hall, (2) Metro Station Concourse Level, (3) Community Air Dome.");
-            }
-        }
+      <div class="grid-2">
+        <div id="choiceToggles" class="item-list" role="group" aria-label="Sustainable Choice Toggles"></div>
 
-        function escapeHTML(str) {
-            return str.replace(/[&<>'"]/g, 
-                tag => ({
-                    '&': '&amp;',
-                    '<': '&lt;',
-                    '>': '&gt;',
-                    "'": '&#39;',
-                    '"': '&quot;'
-                }[tag] || tag)
-            );
-        }
+        <div class="impact-summary-box" aria-live="polite">
+          <div>
+            <span class="metric-label">Projected Personal PM2.5 Exposure Reduction</span>
+            <div id="impactReductionPct" class="aqi-number severity-good">58%</div>
+            <div class="bar-track" aria-hidden="true">
+              <div id="impactBarFill" class="bar-fill"></div>
+            </div>
+          </div>
 
-        function askQuickPrompt(text) {
-            document.getElementById("userQuery").value = text;
-            handleChatSubmit();
-        }
+          <div class="grid-2">
+            <div class="metric-box">
+              <span class="metric-label">Effective PM2.5 Intake</span>
+              <div id="impactPm25Compare" class="metric-value">298 -&gt; 125 ug/m3</div>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Cigarettes Avoided</span>
+              <div id="impactCigsSaved" class="metric-value">55.3 / week</div>
+            </div>
+          </div>
 
-        function handleChatSubmit() {
-            const input = document.getElementById("userQuery");
-            const rawQ = input.value.trim();
-            if (!rawQ) return;
+          <div class="metric-box">
+            <span class="metric-label">Community Carbon Footprint Saved</span>
+            <div id="impactCo2Saved" class="metric-value">2.9 kg/day (~50.4 trees/yr)</div>
+          </div>
 
-            const q = escapeHTML(rawQ);
-            const chatHistory = document.getElementById("chatHistory");
+          <div>
+            <h3 class="form-label">Scientific Explanation of Active Choices</h3>
+            <ul id="impactExplanations" class="section-sub"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            // User Message Bubble
-            chatHistory.innerHTML += `
-                <div class="flex items-start gap-3 justify-end">
-                    <div class="bg-teal-600/30 border border-teal-500/40 rounded-2xl rounded-tr-none p-3 text-xs text-slate-100 max-w-xl">
-                        ${q}
-                    </div>
-                    <div class="w-7 h-7 rounded-lg bg-teal-500 text-slate-950 flex items-center justify-center shrink-0 font-bold text-xs" aria-hidden="true">
-                        U
-                    </div>
-                </div>
-            `;
+    <!-- Section 4: Community Clean-Air Action Hub -->
+    <section id="communityActions" class="card" aria-label="Community Clean Air Action Hub">
+      <h2 class="section-heading">Community &amp; Neighborhood Clean-Air Action Hub</h2>
+      <p class="section-sub">Empowering Resident Welfare Associations (RWAs), schools, and apartment communities to cut collective smog exposure.</p>
 
-            input.value = "";
-            chatHistory.scrollTop = chatHistory.scrollHeight;
+      <div class="grid-3">
+        <div class="info-item">
+          <h3 class="info-item-title">School &amp; Society Carpool Cluster</h3>
+          <p class="info-item-desc">Pool 4 neighborhood families into EV/CNG runs to cut morning gate emissions by 42%.</p>
+          <button type="button" class="btn btn-secondary" data-community-action="carpool">Generate Carpool Alert</button>
+        </div>
 
-            // Generate Context-Aware AI Response
-            setTimeout(() => {
-                let aiResponse = "";
-                const lower = rawQ.toLowerCase();
+        <div class="info-item">
+          <h3 class="info-item-title">RWA Winter Smog Broadcast</h3>
+          <p class="info-item-desc">Draft an instant society notice mandating damp-mop sweeping and N95 gear for guards.</p>
+          <button type="button" class="btn btn-secondary" data-community-action="broadcast">Draft RWA Advisory</button>
+        </div>
 
-                if (lower.includes("plant")) {
-                    aiResponse = "<strong>Top NASA-vetted Indoor Plants for Winter Smog:</strong><br>1. <strong>Snake Plant (Sansevieria):</strong> Converts CO2 to O2 at night and adsorbs volatile organic compounds.<br>2. <strong>Areca Palm:</strong> Acts as a natural winter humidifier while removing micro-toxins.<br>3. <strong>Spider Plant:</strong> Resilient and cleans carbon monoxide in sealed rooms.";
-                } else if (lower.includes("mask") || lower.includes("cloth") || lower.includes("n95")) {
-                    aiResponse = "<strong>N95 vs Cloth Masks in Severe Smog (AQI > 300):</strong><br>• Standard surgical & cloth masks filter only ~15-20% of sub-micron particles (PM2.5 escapes through fiber gaps).<br>• <strong>NIOSH-approved N95/FFP2 respirators</strong> capture 95%+ of particles down to 0.3 microns. Always crimp the metallic nose bridge to stop ocular leaks.";
-                } else if (lower.includes("filter") || lower.includes("corsi") || lower.includes("diy")) {
-                    aiResponse = "<strong>How to Build a Corsi-Rosenthal DIY Air Filter for ₹1,500:</strong><br>1. Get a standard 12-inch or 16-inch domestic box fan.<br>2. Purchase one MERV-13 / H13 HEPA pleated sheet filter.<br>3. Tape the filter snugly to the intake side using duct tape.<br>4. Result: Delivers clean air delivery rate (CADR) of 200+ CFM, equivalent to a ₹15,000 purifier!";
-                } else if (lower.includes("asthma") || lower.includes("elderly") || lower.includes("parent")) {
-                    aiResponse = "<strong>Critical Smog Protocol for Vulnerable Individuals:</strong><br>1. Maintain indoor humidity between 40-50% to prevent bronchial mucosal cracking.<br>2. Saline steam inhalation twice daily helps clear trapped alveolar particulates.<br>3. Relocate beds away from exterior balcony walls where cold smog seepage occurs.";
-                } else {
-                    aiResponse = `Analyzing your query against real-time air telemetry for <strong>${document.getElementById("citySelect").value.toUpperCase()}</strong>:<br>In current high PM2.5 conditions, prioritize keeping windows sealed until the peak solar dispersion window (1:30 PM - 3:30 PM). If stepping outdoors, use an N95 mask and substitute two-wheeler transport with metro or community carpooling to reduce micro-exposure by 76%.`;
-                }
+        <div class="info-item">
+          <h3 class="info-item-title">Clean-Air Public Shelters</h3>
+          <p class="info-item-desc">Locate nearest HEPA-filtered libraries, metro concourses, and community air domes.</p>
+          <button type="button" class="btn btn-secondary" data-community-action="shelter">Locate Clean Shelters</button>
+        </div>
+      </div>
 
-                chatHistory.innerHTML += `
-                    <div class="flex items-start gap-3">
-                        <div class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center shrink-0 border border-teal-500/30" aria-hidden="true">
-                            <i data-lucide="sparkles" class="w-4 h-4"></i>
-                        </div>
-                        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl rounded-tl-none p-3.5 text-xs text-slate-300 max-w-2xl leading-relaxed">
-                            ${aiResponse}
-                        </div>
-                    </div>
-                `;
-                lucide.createIcons();
-                chatHistory.scrollTop = chatHistory.scrollHeight;
-            }, 500);
-        }
-    </script>
+      <div class="info-item" aria-live="polite">
+        <h3 class="info-item-title">Generated Community Broadcast</h3>
+        <p id="communityOutput" class="info-item-desc">Select any community action above to generate a shareable WhatsApp/SMS clean-air notice.</p>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive GenAI Co-Pilot -->
+    <section class="card" aria-label="Ask AuraClean GenAI Co-Pilot">
+      <div class="telemetry-header">
+        <div>
+          <h2 class="section-heading">Ask AuraClean GenAI Co-Pilot</h2>
+          <p class="section-sub">Powered by Google Gemini 2.0 Flash API with zero-latency contextual offline fallback.</p>
+        </div>
+        <div class="form-group">
+          <label for="geminiKeyInput" class="form-label">Optional Gemini API Key (Session Memory Only)</label>
+          <input id="geminiKeyInput" type="password" autocomplete="off" placeholder="AIza... (optional live mode)" class="form-input">
+        </div>
+      </div>
+
+      <div id="quickPrompts" class="chat-chips" role="group" aria-label="Quick Smog Questions">
+        <button type="button" class="btn-chip" data-prompt="Best indoor plants for winter PM2.5?">Best Air Plants?</button>
+        <button type="button" class="btn-chip" data-prompt="Cloth mask vs N95 in AQI 400?">N95 vs Cloth Mask?</button>
+        <button type="button" class="btn-chip" data-prompt="How to build a Corsi-Rosenthal filter under Rs 1500?">DIY Rs 1,500 Filter?</button>
+        <button type="button" class="btn-chip" data-prompt="How do I protect my asthmatic parent and kids tonight?">Asthma &amp; Kids Safety?</button>
+      </div>
+
+      <div id="chatHistory" class="chat-log" role="log" aria-live="polite" aria-label="Conversation History">
+        <div class="chat-msg chat-msg-ai">Hello! I am your AuraClean Urban Smog Co-Pilot. Ask me about N95 masking, DIY Corsi-Rosenthal filters, child lung safety, or low-emission daily routines tailored to your city.</div>
+      </div>
+
+      <form id="chatForm" class="chat-form" aria-label="Send a message to AuraClean AI">
+        <label for="userQuery" class="sr-only">Type your urban smog or lifestyle question</label>
+        <input id="userQuery" type="text" maxlength="500" placeholder="Ask about masking, safe outdoor hours, DIY purifiers, or community actions..." class="form-input" required>
+        <button type="submit" class="btn btn-secondary">Send</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      AuraClean AI v3.0 &copy; 2026 | Built for Hack2Skill Virtual: PromptWars [Challenge 06: Urban Air Quality Assistant]
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./src/js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,20 @@
+{
+  "name": "auraclean-ai",
+  "version": "3.0.0",
+  "description": "Zero-dependency GenAI Urban Air Quality & Winter Smog Assistant for families and communities",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/aqiEngine.test.mjs",
+    "test:all": "python test_air_assistant.py -v && node --test tests/aqiEngine.test.mjs"
+  },
+  "keywords": [
+    "genai",
+    "air-quality",
+    "winter-smog",
+    "sustainability",
+    "gemini-api",
+    "promptwars"
+  ],
+  "author": "Aman Kumar",
+  "license": "MIT"
+}
